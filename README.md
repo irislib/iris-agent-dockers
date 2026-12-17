@@ -161,6 +161,8 @@ workspaces, models and stored conversations are retained. The transport's
 ## Pinned inputs
 
 - Hermes official image: v0.22.5, source `bf0203a794a07aac3ff764972ab9087baa4e4f4e`.
+  The local image replaces its bundled Node executable with Node 26.15.1 from
+  the digest-pinned official Bookworm slim image to fix CVE-2026-143945.
 - OpenClaw official image: 2026.10.9, source `8b18b5578f66eab1501cba4cef2310d88bfb9a41`.
 - Iris channel plugins: v0.2.2, source `86ac4f4ddd696e7e2df4b737ea0251c0be5272c1`;
   both archives are pinned by SHA-256 and verified before extraction.
@@ -169,7 +171,7 @@ workspaces, models and stored conversations are retained. The transport's
   2026-10-25. Iris v2026.10.30 is pinned by archive SHA-256 and checked before use.
 - The agent images are upstream artifacts, not independently reproduced builds.
   Docker layer hashes verify those downloads; they do not prove binary/source
-  equivalence. Local images add only this repository's adapter files.
+  equivalence. Local images also include this repository's adapter files.
 
 ## Development
 

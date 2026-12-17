@@ -1,6 +1,11 @@
 FROM --platform=linux/amd64 iris-agent-support:local AS channels
+FROM docker.io/library/node:26.15.1-bookworm-slim@sha256:f0998f07e1c8e9b5a537a36d4ca451c4a396716763543034a03d417f437af702 AS patched-node
 FROM nousresearch/hermes-agent@sha256:9c5561579f3ffdf333401797094ac3a743738d6c25d40f4331c7bf77b694238d
 USER root
+# Replace Hermes' bundled executable at the symlink target so absolute paths are safe too.
+RUN --mount=type=bind,from=patched-node,source=/usr/local/bin/node,target=/tmp/node-patched \
+    install -m 0755 /tmp/node-patched "$(readlink -f "$(command -v node)")" && \
+    test "$(node --version)" = v26.15.1
 RUN chown -R 0:0 /opt/data
 COPY runtime /opt/iris-agent
 COPY --from=channels /opt/iris-channels /opt/iris-channels
